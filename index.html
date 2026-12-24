@@ -15,18 +15,35 @@ h1{margin:0;text-align:center;font-size:clamp(38px,8vw,92px);line-height:1;font-
 main{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 a{position:relative;display:block;min-height:300px;overflow:hidden;border:5px solid var(--c);color:#fff;text-decoration:none;background:#000}
 .p1{--c:#e0a33e}.p2{--c:#35a7c9}.p3{--c:#ff4a4a}
-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;transition:transform .25s}img{height:74%;object-position:50% 30%}s{text-decoration:none;font-family:Arial,Tahoma,sans-serif;font-weight:700}
-a:hover img,a:focus-visible img{transform:scale(1.05)}a:focus-visible{outline:4px solid #fff;outline-offset:3px}
+img,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;transition:transform .25s}img,canvas{height:74%;object-position:50% 30%}s{text-decoration:none;font-family:Arial,Tahoma,sans-serif;font-weight:700}
+main.on a:not(.go){opacity:.25}.go small{font-size:16px;color:#ffd873;direction:ltr}.go em{font-size:22px;line-height:1.25}a:hover img,a:focus-visible img{transform:scale(1.05)}a:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .t{position:absolute;inset:auto 0 0;padding:16px 16px 84px;background:#000e;display:grid;gap:2px;text-align:center}
 b{font-size:clamp(34px,4vw,58px);line-height:1;color:var(--c)}em{font-style:normal;font-weight:700;font-size:24px}small{font-size:18px}
 i{position:absolute;inset:auto 16px 16px;font-style:normal;font-weight:700;font-size:28px;text-align:center;background:var(--c);color:#14080f;padding:6px}
 u{position:absolute;top:12px;right:12px;background:#fff;color:#14080f;text-decoration:none;font-weight:700;padding:3px 12px}
 footer{text-align:center;font-size:18px;direction:ltr}
-@media(max-width:760px){main{grid-template-columns:1fr}a{min-height:212px}.t{inset:0 0 0 auto;width:54%;padding:12px 10px 62px;align-content:center;background:#000d}i{inset:auto 12px 12px auto;width:calc(54% - 24px);font-size:24px;padding:4px}em{font-size:21px}small{font-size:16px}u{right:auto;left:10px}img{width:50%;height:100%;inset:0 auto 0 0}}
-@media(prefers-reduced-motion:reduce){img{transition:none}}
+@media(max-width:760px){main{grid-template-columns:1fr}a{min-height:212px}.t{inset:0 0 0 auto;width:54%;padding:12px 10px 62px;align-content:center;background:#000d}i{inset:auto 12px 12px auto;width:calc(54% - 24px);font-size:24px;padding:4px}em{font-size:21px}small{font-size:16px}u{right:auto;left:10px}img,canvas{width:50%;height:100%;inset:0 auto 0 0}}
+@media(max-width:760px){.go b{font-size:26px}.go em{font-size:19px;line-height:1.2}.go small{font-size:14px;line-height:1.2}}@media(prefers-reduced-motion:reduce){img{transition:none}}
 </style></head><body>
 <h1 dir="ltr">THE LAST SQUARE</h1>
 <main><a href="1/" class="p1"><img src="p1.png" alt="" width="600" height="600"><span class="t"><b dir="ltr">PART I</b><em>الجزء الأول</em><small><s>30</s> مرحلة وبوص عند الأهرامات</small></span><i>العب</i><u hidden>خلصتها</u></a><a href="2/" class="p2"><img src="p2.png" alt="" width="600" height="600"><span class="t"><b dir="ltr">PART II</b><em>الجزء التاني</em><small><s>20</s> مرحلة و<s>4</s> بوصات</small></span><i>العب</i><u hidden>خلصتها</u></a><a href="3/" class="p3"><img src="p3.png" alt="" width="600" height="600"><span class="t"><b dir="ltr">PART III</b><em>الجزء الأخير</em><small><s>25</s> مرحلة و<s>5</s> بوصات</small></span><i>العب</i><u hidden>خلصتها</u></a></main>
 <footer>A Game by Hossam Ehab</footer>
 <script>try{const g=k=>JSON.parse(localStorage.getItem(k)||'{}');[['.p1',g('last-square').beaten],['.p2',g('last-square-2').open>=24],['.p3',g('last-square-3').done]].forEach(([s,d])=>{const u=document.querySelector(s+' u');if(d&&u)u.hidden=false})}catch(e){}</script>
+<script>const D={"1": ["نوّرت الأهرامات! الدخول ببلاش... والخروج مستحيل!", "Welcome to the pyramids! Entry is free... leaving is impossible!", "008644699873511194687214544233210010000000000002633389722199955823972566865521154431000000000000884332189757631299854311653646444310000"], "2": ["مين ده اللي واقف قدام ملك البحار؟!", "Who dares stand before the King of the Seas?!", "00797778763885426945557898865647977527961037399931177677864555466635871016431373453542320000"], "3": ["إنت تاني؟! المرة دي مفيش باب خروج!", "You again?! This time there is no way out!", "018985146423888999875100002689998784546643167754310000000096522367675303865234456557553140000"]};
+const main=document.querySelector('main'),px=v=>Math.round(v/6)*6;let run=null;
+const zig=(x,l,t,w,n,h,c)=>{x.fillStyle=c;x.beginPath();for(let i=0;i<n;i++){x.moveTo(l+i*w/n,t);x.lineTo(l+(i+1)*w/n,t);x.lineTo(l+(i+.5)*w/n,t+h)}x.fill()};
+const MOUTH={
+1(x,o){const h=24+px(o*66);x.fillStyle='#c68a3b';x.fillRect(228,404,140,36);x.fillStyle='#1d0b04';x.fillRect(235,408,126,h);x.fillStyle='#fff0cb';for(let i=0;i<5;i++)x.fillRect(243+i*24,408,14,14);if(o>.3)for(let i=0;i<4;i++)x.fillRect(255+i*24,408+h-14,14,14)},
+2(x,o){const h=60+px(o*84);x.fillStyle='#030a18';x.fillRect(246,390,226,h);zig(x,252,394,214,5,36,'#eef6ff');if(o>.3)zig(x,274,390+h-4,170,4,-26,'#eef6ff')},
+3(x,o,im){const d=px(o*60);if(!d)return;x.fillStyle='#050308';x.fillRect(172,330,250,72+d);zig(x,180,334,236,9,24+o*10,'#ff3030');x.drawImage(im,180,336,236,52,180,340+d,236,52)}};
+const leave=()=>{if(!run)return;const u=run.a.href;clearInterval(run.id);run.au.pause();run=null;location.href=u};
+const reset=()=>{if(run){clearInterval(run.id);run.au.pause();run=null}main.classList.remove('on');main.querySelectorAll('a').forEach(a=>{a.classList.remove('go');const c=a.querySelector('canvas');if(c)c.remove();if(a.old)a.querySelector('.t').innerHTML=a.old;a.querySelector('i').textContent='العب'})};
+main.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(run){if(run.a===a){leave();return}reset()}
+  const n=+a.className[1],[ar,en,env]=D[n],im=a.querySelector('img'),c=document.createElement('canvas'),au=new Audio('v'+n+'.mp3'),x=c.getContext('2d');c.width=c.height=600;im.after(c);
+  a.classList.add('go');main.classList.add('on');const t=a.querySelector('.t');a.old=t.innerHTML;t.querySelector('em').textContent=ar;t.querySelector('small').textContent=en;a.querySelector('i').textContent='ادخل على طول';
+  fetch(n+'/').catch(()=>{});let t0=performance.now(),ok=0,cur=0;au.onplaying=()=>{ok=1};au.onended=leave;au.play().catch(()=>{});
+  const tick=()=>{const s=ok?au.currentTime:(performance.now()-t0)/1000,k=s*30|0;if(k>=env.length||performance.now()-t0>9000){leave();return}const o=+env[k]/9;cur+=(o-cur)*.6;x.fillStyle='#000';x.fillRect(0,0,600,600);x.save();x.translate(300,600);x.scale(1+cur*.02,1+cur*.035);x.translate(-300,-600);x.drawImage(im,0,0,600,600);MOUTH[n](x,cur,im);x.restore()};
+  run={a,au,id:setInterval(tick,33)};tick()});
+addEventListener('pageshow',e=>{if(e.persisted)reset()});
+</script>
 </body></html>
